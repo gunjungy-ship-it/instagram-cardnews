@@ -1,0 +1,17 @@
+{
+  "name": "instagram-cardnews",
+  "version": "1.0.0",
+  "private": true,
+  "description": "카드뉴스 JPEG 생성 → GitHub에 저장 → Instagram Graph API로 캐러셀 게시",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/cli.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "puppeteer-core": "^25.19.0"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "handle": "@your_instagram",
+  "caption": "카드뉴스 캡션을 여기에 작성하세요.\n\n#카드뉴스 #정보",
+  "theme": {
+    "bg": "#FFF8EC",
+    "accent": "#FF6B35"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "오늘의 정보",
+      "title": "표지 제목을\n**두 줄로**",
+      "subtitle": "부제목 한 줄"
+    },
+    {
+      "num": "01",
+      "title": "첫 번째 포인트",
+      "body": "본문 내용.\n**강조**는 별표 두 개로 감싸기."
+    },
+    {
+      "num": "02",
+      "title": "두 번째 포인트",
+      "body": "본문 내용"
+    },
+    {
+      "type": "end",
+      "title": "도움이 됐다면\n저장해 두세요",
+      "body": "다음 카드뉴스도 기대해 주세요!"
+    }
+  ]
+}
