@@ -35,8 +35,10 @@ export class InstagramClient {
     return data;
   }
 
+  // graph.facebook.com(통합 로그인)과 graph.instagram.com(Instagram 로그인) 모두에서 동작하도록
+  // /me 대신 IG 사용자 ID로 직접 조회한다. (Facebook 토큰의 /me는 IG 계정이 아니라 FB/시스템 사용자)
   me() {
-    return this.request('GET', 'me', { fields: 'user_id,username,account_type' });
+    return this.request('GET', this.userId, { fields: 'id,username,media_count' });
   }
 
   publishingLimit() {
