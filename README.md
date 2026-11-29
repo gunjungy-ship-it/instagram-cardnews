@@ -57,14 +57,26 @@ npm test
 
 ## Instagram API 준비 (최초 1회)
 
-1. 인스타그램 계정을 **프로페셔널 계정(크리에이터/비즈니스)** 으로 전환
-2. developers.facebook.com → 앱(기존 앱 또는 새 앱)에 이용 사례 **Instagram API (Instagram 로그인으로 API 설정)** 추가
-3. 권한 `instagram_business_basic`, `instagram_business_content_publish`
-4. 앱 역할에 인스타 계정을 **Instagram 테스터**로 추가 → 인스타 설정에서 초대 수락
-5. "액세스 토큰 생성"에서 계정 토큰 발급 → `.env`의 `IG_ACCESS_TOKEN`, `IG_USER_ID`
-6. `npm start --silent -- me` 로 확인
+신규 Meta 앱은 "Instagram 로그인으로 API 설정"을 쓸 수 없고 **통합 로그인(비즈니스용 Facebook 로그인)** 만 됩니다.
+이 방식은 `EAA…` 토큰을 주며 API 주소는 `https://graph.facebook.com/v23.0` 입니다. Facebook 페이지는 필요 없습니다.
 
-장기 토큰은 약 60일 유효합니다.
+1. developers.facebook.com → 앱 → 이용 사례 **"Instagram에서 메시지 및 콘텐츠 관리"(Instagram API)** 추가 → 맞춤 설정
+2. **앱 역할 → 역할**에서 인스타 계정을 **Instagram 테스터**로 추가
+3. **테스터 초대 수락** — 모바일 앱에는 메뉴가 없고, **웹(instagram.com)에서 초대받은 계정으로 로그인했을 때만**
+   `instagram.com/accounts/manage_access/` 에 "테스터 초대" 탭이 보입니다 → 수락
+   (웹에서 다른 계정으로 로그인돼 있으면 ≡ 더 보기 → **프로필 전환** 으로 로그인)
+4. 이용 사례 화면 **1. 앱 구성 → 새로운 구성 만들기 → 템플릿으로 만들기**
+   (시스템 사용자 액세스 토큰, **만료 없음**, 자산 = Instagram 계정)
+5. **2. 액세스 토큰 생성 → 계정 추가** → **토큰 생성** → 팝업에서 "Instagram으로 계속하기"
+   - 개인 계정이면 여기서 **프로페셔널 계정(크리에이터/비즈니스) 전환**을 요구함 → 전환
+   - 자산 선택(비즈니스 포트폴리오 자동 생성) → Continue → 권한 확인 → Save
+     ("Allow access to messages"는 끄면 Save가 비활성화되므로 켠 채로 저장)
+   - 토큰은 대시보드에 표시되지 않고, 팝업이 이동하는 주소
+     `developers.facebook.com/tools/explorer/callback/#access_token=…` 의 해시에 담겨 옵니다.
+6. `.env`: `IG_USER_ID`(대시보드에 표시되는 IG 계정 ID), `IG_ACCESS_TOKEN`, `IG_API_BASE_URL=https://graph.facebook.com/v23.0`
+7. `npm start --silent -- me` 로 확인 (계정 ID/username/media_count + 게시 한도)
+
+Instagram 로그인 방식(`IGAA…` 토큰)이라면 `IG_API_BASE_URL=https://graph.instagram.com/v23.0` 를 쓰고, 장기 토큰은 약 60일 유효합니다.
 
 ## 제한 사항
 
